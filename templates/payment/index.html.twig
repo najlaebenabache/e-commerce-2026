@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% form_theme form with [
+    'form/themes/payment/billing_address/custom_billing_address_theme.html.twig',
+    'form/themes/payment/custom_theme.html.twig',
+    'form/themes/payment/shipping_address/custom_shipping_address.html.twig'
+] %}
+{% block body %}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {{ form_start(form) }}
+    {{ form_row(form) }}
+    <button type="submit" class="btn btn-primary">
+        Pay now
+    </button>
+    {{ form_end(form) }}
+{% endblock body %}
